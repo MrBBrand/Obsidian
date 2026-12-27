@@ -47,7 +47,6 @@ nav{padding-left:12px;padding-right:12px;background:var(--bg)}nav button{backgro
 summary{min-height:44px;font-weight:600;padding-top:8px}
 
 body{padding-left:16px;padding-right:16px;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-nav:not(.open) button:not(.on){display:none}
 nav{top:auto;left:auto;right:8px;bottom:calc(96px + env(safe-area-inset-bottom));width:60px;flex-direction:column;gap:4px;padding:6px;background:rgba(20,20,20,.94);border:1px solid var(--b);border-radius:30px;box-shadow:0 8px 24px #000}
 nav button{flex:none;width:46px;height:54px;padding:4px 0;border-radius:23px;font-size:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -56,7 +55,6 @@ nav .on{background:var(--c);color:#111;box-shadow:none}
 
 nav{left:0;right:0;bottom:0;width:auto;flex-direction:row;justify-content:center;gap:6px;padding:6px 12px calc(6px + env(safe-area-inset-bottom));background:#000;border:0;border-top:1px solid var(--b);border-radius:0;box-shadow:none}
 nav button{height:48px;width:auto;flex:1;border-radius:24px;font-size:11px}
-nav:not(.open) button.on{flex:0 0 150px;flex-direction:row;gap:8px;font-size:14px}
 body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 </style></head><body>
 <div id="app"></div><div id="toast"></div><nav id="nav"></nav>
@@ -224,8 +222,5 @@ function restore(t){try{const x=JSON.parse(t),str=v=>typeof v==='string',num=v=>
 if(x.app!=='obsidian'||!str(x.name)||!num(x.win)||!x.prog||!x.q.every(q=>str(q.name)&&str(q.id)&&AT[q.a]&&num(q.xp)&&num(q.target))||!x.h.every(e=>/^\d{4}-\d\d-\d\d$/.test(e.d)&&str(e.name)&&AT[e.a]&&num(e.xp)&&(!e.sets||e.sets.every(s=>str(s.ex)&&num(s.s)&&num(s.r)&&num(s.w)))))throw 0;
 document.getElementById('app').insertAdjacentHTML('afterbegin','<div class="card" id="ask"><b>Replace all current progress with this backup?</b><br><button class="p" id="yes">Replace</button> <button onclick="draw()">Cancel</button></div>');document.getElementById('yes').onclick=()=>{S=x;S.setup=S.setup||day();save();draw();toast('Backup restored')};scrollTo(0,0)}catch(e){toast('Not a valid OBSIDIAN backup. Nothing changed.')}}
 function draw(){sync();if(S.setup&&!S.start){makeStart();save()}const y=scrollY;document.getElementById('nav').style.display=S.setup?'flex':'none';document.getElementById('app').innerHTML=(S.setup?[home,quests,body,progress][tab]:intro)();document.getElementById('nav').innerHTML=['Hero','Quests','Body','Stats'].map((n,i)=>`<button class="${i===tab?'on':''}" aria-label="${['Character','Quests','Body Lab','Progress'][i]}" onclick="tab=${i};edit=null;draw();scrollTo(0,0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${['M12 2l8 5v10l-8 5-8-5V7z','M5 12l4 4L19 6','M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12','M5 20v-6M12 20V4M19 20v-10'][i]}"/></svg>${n}</button>`).join('');scrollTo(0,y)}
-// closed: one button. First tap opens it, the next tap picks a page and closes it
-document.getElementById('nav').addEventListener('click',e=>{const n=e.currentTarget;if(n.classList.toggle('open'))e.stopPropagation()},true);
-document.addEventListener('click',e=>{if(!e.target.closest('#nav'))document.getElementById('nav').classList.remove('open')});
 save();draw();
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
